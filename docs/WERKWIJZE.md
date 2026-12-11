@@ -36,7 +36,7 @@ De uitgangspunten waar alles uit volgt:
   `.github/workflows/` komen met een nieuwe versie van de template, omdat die workflows van de
   template zijn; alleen een beveiligingsupdate kan Dependabot tussendoor voorstellen. Hoogt die
   alleen de versie van een GitHub Action in die workflows op, dan laat de controle op
-  templatebestanden hem door. Zie [stagetwo.nl/#aanbod](https://stagetwo.nl/#aanbod).
+  templatebestanden hem door. Zie de [algemene voorwaarden](https://stagetwo.nl/voorwaarden), artikel 21.
 - De afspraken hangen niet aan één AI-assistent. Met Claude Code, Codex of een andere
   agent, of zonder agent, gelden dezelfde regels en dezelfde poort.
 
@@ -203,8 +203,8 @@ die er niet aan voldoet:
 "Installeren" (Android, Chrome, Edge) als app te zetten: met een eigen icoon en zonder
 adresbalk. Daarvoor zijn er drie onderdelen, allemaal van het project: het manifest
 `public/manifest.webmanifest` (naam, kleur, icoontjes), de icoontjes in `public/` en een
-paar regels in `index.html`. Het eigen logo van de klant vervangt de icoontjes van Stage
-Two (192 en 512 pixels, en 180 voor de iPhone, met het logo binnen het middelste
+paar regels in `index.html`. Het eigen logo van de klant vervangt de neutrale icoontjes van de
+template (192 en 512 pixels, en 180 voor de iPhone, met het logo binnen het middelste
 tachtig procent, want Android snijdt de randen af).
 
 Twee dingen zijn bewust zo:

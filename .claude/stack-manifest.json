@@ -29,7 +29,7 @@
     "nieuwer formaat in plaats van half werk te doen."
   ],
   "manifestFormaat": 1,
-  "stackVersion": 48,
+  "stackVersion": 49,
   "variant": "light",
   "vanDeTemplate": {
     "vervangen": [
@@ -120,5 +120,6 @@
     "playwright.config.ts",
     "wrangler.jsonc",
     "pnpm-workspace.yaml"
-  ]
+  ],
+  "nietMeenemen": [".github/workflows/taggen.yml"]
 }

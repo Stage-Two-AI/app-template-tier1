@@ -91,6 +91,7 @@
       "docs/routes/verder-werken.md",
       "docs/routes/databasewijziging.md",
       "docs/routes/lokaal-kijken.md",
+      "docs/routes/servercode.md",
       "biome.json"
     ],
     "sleutelsSamenvoegen": {

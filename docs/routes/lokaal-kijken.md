@@ -52,6 +52,8 @@ plus elk bestand dat je hebt bekeken. Daarom:
 ## In de Claude-app: dit gaat vanzelf
 
 Werk je in het tabblad Code van de Claude-app, dan hoef je deze route niet te volgen.
+Claude Code buiten de Claude-app (in een terminal, op een server of in een ander scherm) volgt
+deze route wel, met de browser die het daar heeft.
 De app start de preview zelf, volgens `.claude/launch.json`: dat draait
 `scripts/preview.mjs`, en dat haalt de pakketten op als ze er nog niet zijn, zet de lokale
 database klaar, laadt de echte gegevens (de eerste keer, en daarna eens per dag) en start

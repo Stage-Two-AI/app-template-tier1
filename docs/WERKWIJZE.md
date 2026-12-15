@@ -303,8 +303,8 @@ zonder dat iemand hoeft in te loggen. Hoe dat werkt:
 de hele testdatabase en de bestanden die je hebt bekeken, staan in de map `.wrangler/` van
 het project. Daarom:
 
-- **Schijfversleuteling moet aan staan:** FileVault op een Mac, BitLocker op Windows. Zonder
-  versleuteling kan wie de laptop vindt of steelt de gegevens lezen.
+- **Schijfversleuteling is aan te raden:** FileVault op een Mac, BitLocker op Windows. Zonder
+  versleuteling kan wie de laptop vindt of steelt de gegevens lezen. Of het aan staat, kiest de eigenaar van de omgeving; het is een advies, geen voorwaarde.
 - Zet het project niet in een map die naar de cloud synchroniseert (iCloud Drive, Dropbox,
   OneDrive): dan gaat de kopie mee naar die dienst.
 - Werk je niet meer aan de app, of gaat de laptop de deur uit: gooi de map `.wrangler/` weg.
@@ -349,7 +349,9 @@ check bewaakt staat in de tabel in `README.md`.
 Dan draait bij elke push alleen de snelle check `Code` (een paar minuten) en wordt de preview
 bijgewerkt. De zware check `Database en end-to-end` draait pas als de PR op klaar wordt gezet
 (`gh pr ready`). Mergen kan alleen met de volle poort groen: een concept kan niet mergen, en
-op klaar zetten start alles opnieuw. Zo wacht niemand per tussenstap op een browsertest, en
+bij een concept heet de zware check `Database (concept)`, zodat de verplichte check `Database
+en end-to-end` pas bestaat als de volle run na `gh pr ready` draait. Ook automatisch mergen
+wacht daar dus op. Zo wacht niemand per tussenstap op een browsertest, en
 kost bouwen veel minder Actions-minuten.
 
 **De zware check wacht op de snelle.** `Database en end-to-end` start pas als `Code` groen is.

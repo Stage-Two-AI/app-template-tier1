@@ -11,7 +11,9 @@ on:
     # `ready_for_review`: een concept-PR (draft) krijgt alleen de snelle job "Code"; de
     # zware job "Database en end-to-end" draait pas als de PR op klaar wordt gezet. Zo
     # wacht niemand per tussenstap op de browsertest, terwijl mergen zonder die test
-    # niet kan: een concept kan niet mergen, en "op klaar zetten" start de hele poort.
+    # niet kan: bij een concept heet de job anders ("Database (concept)"), zodat de
+    # verplichte check "Database en end-to-end" pas bestaat als de volle run draait (zie
+    # de job `database`).
     types: [opened, synchronize, reopened, ready_for_review]
   # Geen run meer na een merge op `main`: de ruleset eist dat de branch bij is met main,
   # dus de PR-run heeft precies deze code al getest. Een tweede run kostte bij een klant
@@ -137,13 +139,16 @@ jobs:
   # niets bij Cloudflare wordt aangeraakt. De naam blijft gelijk aan die op het andere spoor,
   # want hij staat als verplichte check in de ruleset.
   #
-  # Niet bij een concept-PR: zie `ready_for_review` bovenaan. De overgeslagen job telt voor
-  # GitHub als geslaagd, maar dat is veilig: een concept kan niet mergen, en op klaar zetten
-  # start een nieuwe run die dan wel alles doet (de check staat meteen weer op "bezig").
+  # Niet bij een concept-PR: zie `ready_for_review` bovenaan. Een overgeslagen job telt voor
+  # GitHub als geslaagd. Daarom heet hij bij een concept "Database (concept)": de verplichte
+  # check "Database en end-to-end" ontbreekt dan voor die commit, en na "op klaar zetten"
+  # kan er niets mergen tot de volle run klaar is, ook niet met automatisch mergen. Tot
+  # uitgave 51 heette hij altijd zo, en mergede automatisch mergen in de eerste seconden na
+  # "klaar" op de uitslag van de concept-run.
   # En pas als de job Code groen is (`needs: checks`): is Code rood, dan kost deze job geen
   # minuten.
   database:
-    name: Database en end-to-end
+    name: ${{ github.event.pull_request.draft && 'Database (concept)' || 'Database en end-to-end' }}
     needs: checks
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest

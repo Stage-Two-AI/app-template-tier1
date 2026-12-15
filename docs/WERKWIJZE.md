@@ -349,7 +349,7 @@ check bewaakt staat in de tabel in `README.md`.
 Dan draait bij elke push alleen de snelle check `Code` (een paar minuten) en wordt de preview
 bijgewerkt. De zware check `Database en end-to-end` draait pas als de PR op klaar wordt gezet
 (`gh pr ready`). Mergen kan alleen met de volle poort groen: een concept kan niet mergen, en
-bij een concept heet de zware check `Database (concept)`, zodat de verplichte check `Database
+bij een concept heet de zware check anders, zodat de verplichte check `Database
 en end-to-end` pas bestaat als de volle run na `gh pr ready` draait. Ook automatisch mergen
 wacht daar dus op. Zo wacht niemand per tussenstap op een browsertest, en
 kost bouwen veel minder Actions-minuten.

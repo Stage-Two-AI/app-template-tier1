@@ -43,8 +43,9 @@ Dat betekent: **op je laptop staat een kopie van echte gegevens.** Niet ergens i
 cloud, maar echt op je schijf, in de map `.wrangler/` van het project: de hele testdatabase,
 plus elk bestand dat je hebt bekeken. Daarom:
 
-- **Schijfversleuteling moet aan staan.** Op een Mac heet dat FileVault (Systeeminstellingen,
-  Privacy en beveiliging), op Windows BitLocker. Staat het uit, zet het dan eerst aan.
+- **Zet schijfversleuteling aan als dat kan.** Op een Mac heet dat FileVault (Systeeminstellingen,
+  Privacy en beveiliging), op Windows BitLocker. Zonder versleuteling kan wie de computer of de
+  schijf in handen krijgt de gegevens lezen. Of het aan staat, kiest de eigenaar van de omgeving; het is een advies, geen voorwaarde.
 - Zet het project niet in een map die naar de cloud synchroniseert (iCloud Drive, Dropbox,
   OneDrive).
 - Ben je klaar met de app, of gaat de laptop weg: gooi de map `.wrangler/` weg.
@@ -76,7 +77,6 @@ installeren; vraag hem "controleer of ik lokaal kan kijken". In Claude Code doet
 | **Node** (versie 22 of nieuwer) | de app bouwen en draaien | `node --version` |
 | **pnpm** | de pakketten van de app beheren | `pnpm --version`, anders `npm install -g pnpm` |
 | **gh**, ingelogd | de echte gegevens ophalen uit de beheer-repo | `gh auth status` |
-| **schijfversleuteling** | de kopie van echte gegevens beschermen | Mac: FileVault staat aan; Windows: BitLocker staat aan |
 | **je AI-assistent** (Claude Code, Codex, Cursor, …) | de wijzigingen maken | die heb je al als je dit leest |
 
 Docker is niet nodig.
@@ -169,5 +169,5 @@ migratie (zie `docs/routes/databasewijziging.md`).
   van Cloudflare op deze computer. Kom je er een tegen, stop dan en zeg het.
 - Lokaal staan echte gegevens. Kopieer ze niet naar een chat, een issue, een test of een
   bestand in git. Heb je een voorbeeld nodig voor een test, verzin dan zelf gegevens.
-- Vraag bij de eerste keer of de schijfversleuteling aan staat, als je dat niet zelf kunt
-  zien (op een Mac: `fdesetup status`).
+- Noem het advies over schijfversleuteling één keer, de eerste keer dat je echte gegevens
+  laadt, en ga dan door. Weiger of wacht er niet op.

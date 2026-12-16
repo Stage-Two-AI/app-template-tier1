@@ -28,7 +28,8 @@ direct raakt. Geen logboek of geen toegang: ga gewoon door.
 
 Is het verzoek groter dan één zin? Knip het op. **Eén pull request = één onderwerp.**
 Grote PR's zijn niet te beoordelen en er verdwijnt van alles ongemerkt in. De uitzondering is
-een schetsronde ("Eerst schetsen, dan bouwen", hieronder): die wordt één pull request.
+een schetsronde ("Eerst schetsen, dan bouwen", hieronder): die wordt één pull request, na
+de migratie als er een tabel of kolom bij komt.
 
 Komt er een tabel of kolom bij en wordt die in dezelfde wijziging ook gebruikt? Knip dan
 in tweeën: eerst de migratie, dan het gebruik. De preview van een pull request ziet een
@@ -59,37 +60,45 @@ vaststaat. Een fout repareren of een kleine wijziging gaat de gewone weg, vanaf 
 **De schetsronde**
 
 - Wijzig alleen de code van het scherm (`src/`), op de branch uit stap 2. Nog geen migratie,
-  geen route in `worker/` en geen pull request.
+  geen route in `worker/`, geen tests en geen pull request.
 - De gebruiker kijkt mee op deze computer: in de Claude-app in de preview naast het gesprek,
   anders volgens `docs/routes/lokaal-kijken.md`. Dat adres begint met `localhost` en werkt
   alleen hier. Tijdens een schets is dat goed; opleveren gaat later via de pull request.
+  "Laat eerst zien" is de vraag om lokaal te kijken: start zonder het nog eens te vragen, en
+  loop de schets zelf na voordat de gebruiker kijkt.
 - Bestaande gegevens komen uit de lokale database (de kopie van afgelopen nacht). Gegevens
   die nog niet bestaan (een nieuw veld, een nieuwe lijst) bewaar je zolang in de browser
   (`localStorage`). Zet bij elk zo'n stuk een opmerking in de code die begint met `SCHETS:`
   en zegt wat er in de bouwronde in de database komt. Sla die opmerking nooit over: daaraan
   vind je het stuk straks terug.
-- Staat de vorm van de gegevens al vast, dan mag je de migratie en de route in `worker/`
-  ook meteen echt maken: de database draait op deze computer (`pnpm db:lokaal`). Dat stuk is
-  dan geen schets meer en krijgt geen `SCHETS:`.
+- Zet ook `SCHETS:` bij al het andere dat zo niet live kan: voorbeeldrijen in de code, of een
+  bestaande route in `worker/` die je leent terwijl hij in productie achter een andere deur
+  staat. Lokaal is er geen deur, dus daar merk je dat niet.
 - Zeg de gebruiker één keer dat wat hij in de schets invult alleen in deze browser staat.
-- Leg elke afgeronde stap vast (`git commit`) en zet de branch af en toe op GitHub
-  (`git push`). Zonder pull request draait daar geen controle, en het werk is niet weg als
-  deze computer uitvalt.
-- Moet een collega meekijken, open dan een concept-PR (stap 6). De preview werkt ook met een
-  schets; wat iemand daar invult, staat alleen in zijn eigen browser.
+- Laat zien, verwerk wat de gebruiker zegt, en herhaal dat tot hij zegt dat het goed is. Begin
+  niet uit jezelf aan de bouwronde.
+- Leg elke afgeronde stap vast (`git commit`) en zet de branch aan het eind van de dag op
+  GitHub (`git push`): dan is het werk niet weg als deze computer uitvalt. Draai in de
+  schetsronde `pnpm typecheck` en `pnpm lint`, niet `pnpm check`: die is rood zolang er geen
+  tests zijn, en de tests komen in de bouwronde.
+- Een pull request komt er pas in de bouwronde, ook geen concept: zonder tests zijn de
+  controles rood en komt er geen preview. Een collega die niet achter deze computer zit,
+  kijkt dus mee na de bouwronde.
 
 **De bouwronde.** Zegt de gebruiker dat het goed is ("bouw het", "zet maar live"), dan maak
 je alles echt:
 
-1. Zoek elk schetsstuk op met `git grep -n "SCHETS:"`, en loop daarnaast elk scherm na dat in
+1. Zoek elk schetsstuk op met `grep -rn "SCHETS:" src worker`, en loop daarnaast elk scherm na dat in
    de schets is gemaakt of gewijzigd: bewaart het iets, dan moet dat na deze ronde echt worden
    opgeslagen. Zeg de gebruiker in één lijst wat je gaat bouwen.
 2. Geef elk stuk echte opslag (`docs/routes/databasewijziging.md`, met een route in `worker/`) of haal het weg, en
-   haal de opmerking weg. Na deze ronde vindt `git grep "SCHETS:"` niets meer.
+   haal de opmerking weg. Na deze ronde vindt dezelfde zoekopdracht niets meer.
 3. Volg de route verder vanaf stap 3: de afspraken, de tests (stap 4, ook voor wat in de
    schets is ontstaan) en `pnpm check`.
-4. Eén pull request voor de hele schetsronde, ook als hij groot is. Zet in de tekst apart wat
-   de gebruiker niet in het scherm heeft gezien: nieuwe tabellen en kolommen, nieuwe routes in de servercode, wie wat mag zien, en gegevens die
+4. Komt er een tabel of kolom bij, dan gaat de migratie eerst, in een eigen pull request
+   (`docs/routes/databasewijziging.md`): de preview ziet haar pas na de merge. Al het andere
+   van de schetsronde wordt daarna één pull request, ook als hij groot is. Zet in de tekst
+   apart wat de gebruiker niet in het scherm heeft gezien: nieuwe tabellen en kolommen, nieuwe routes in de servercode, wie wat mag zien, en gegevens die
    worden omgezet.
 
 Laat nooit een schets live gaan. Een knop die werkt maar niets bewaart, ziet er voor de
@@ -268,7 +277,7 @@ Een taak is klaar als, en alleen als:
 1. de pull request open staat en geen concept meer is,
 2. **alle** checks groen zijn,
 3. de Cloudflare-preview-link in de beschrijving staat en werkt, en
-4. er geen `SCHETS:` meer in de code staat (`git grep "SCHETS:"` vindt niets).
+4. er geen `SCHETS:` meer in de code staat (`grep -rn "SCHETS:" src worker` vindt niets).
 
 Niet eerder. Meld niet "het is af" bij een rode check, een concept-PR of een ontbrekende
 preview; meld dan wat er nog mist.

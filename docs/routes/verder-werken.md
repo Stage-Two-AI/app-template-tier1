@@ -90,16 +90,23 @@ je alles echt:
 
 1. Zoek elk schetsstuk op met `grep -rn "SCHETS:" src worker`, en loop daarnaast elk scherm na dat in
    de schets is gemaakt of gewijzigd: bewaart het iets, dan moet dat na deze ronde echt worden
-   opgeslagen. Zeg de gebruiker in één lijst wat je gaat bouwen.
-2. Geef elk stuk echte opslag (`docs/routes/databasewijziging.md`, met een route in `worker/`) of haal het weg, en
-   haal de opmerking weg. Na deze ronde vindt dezelfde zoekopdracht niets meer.
-3. Volg de route verder vanaf stap 3: de afspraken, de tests (stap 4, ook voor wat in de
+   opgeslagen. Zeg de gebruiker in één lijst wat je gaat bouwen. Hij zei al dat het goed is:
+   je wacht niet op antwoord.
+2. Komt er een tabel of kolom bij, dan gaat de migratie eerst, in een eigen pull request
+   (`docs/routes/databasewijziging.md`): de preview ziet haar pas na de merge. Maak daarvoor
+   een nieuwe branch vanaf `main`, niet de schetsbranch, want daar staat de schets nog op.
+   In die pull request is niets te zien: zet hem op klaar (stap 7) en zeg de gebruiker dat de
+   rest verder kan zodra deze is gemerged. Haal daarna `main` binnen op de schetsbranch
+   (`git merge origin/main`).
+   Intussen kun je lokaal doorbouwen: `pnpm db:lokaal` zet de kolom al in de database op deze
+   computer.
+3. Geef elk stuk echte opslag (`docs/routes/databasewijziging.md`, met een route in `worker/`) of haal het weg, en
+   haal de opmerking weg. Daarna vindt de zoekopdracht uit punt 1 niets meer.
+4. Volg de route verder vanaf stap 3: de afspraken, de tests (stap 4, ook voor wat in de
    schets is ontstaan) en `pnpm check`.
-4. Komt er een tabel of kolom bij, dan gaat de migratie eerst, in een eigen pull request
-   (`docs/routes/databasewijziging.md`): de preview ziet haar pas na de merge. Al het andere
-   van de schetsronde wordt daarna één pull request, ook als hij groot is. Zet in de tekst
-   apart wat de gebruiker niet in het scherm heeft gezien: nieuwe tabellen en kolommen, nieuwe routes in de servercode, wie wat mag zien, en gegevens die
-   worden omgezet.
+5. Al het andere van de schetsronde wordt één pull request, ook als hij groot is. Zet in de
+   tekst apart wat de gebruiker niet in het scherm heeft gezien: nieuwe tabellen en kolommen, nieuwe routes in de
+   servercode, wie wat mag zien, en gegevens die worden omgezet.
 
 Laat nooit een schets live gaan. Een knop die werkt maar niets bewaart, ziet er voor de
 gebruiker uit als af.

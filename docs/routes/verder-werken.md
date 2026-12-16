@@ -27,7 +27,8 @@ het niet samen voor de gebruiker, tenzij hij erom vraagt of er iets in staat dat
 direct raakt. Geen logboek of geen toegang: ga gewoon door.
 
 Is het verzoek groter dan één zin? Knip het op. **Eén pull request = één onderwerp.**
-Grote PR's zijn niet te beoordelen en er verdwijnt van alles ongemerkt in.
+Grote PR's zijn niet te beoordelen en er verdwijnt van alles ongemerkt in. De uitzondering is
+een schetsronde ("Eerst schetsen, dan bouwen", hieronder): die wordt één pull request.
 
 Komt er een tabel of kolom bij en wordt die in dezelfde wijziging ook gebruikt? Knip dan
 in tweeën: eerst de migratie, dan het gebruik. De preview van een pull request ziet een
@@ -42,6 +43,57 @@ git checkout -b <korte-omschrijving>
 ```
 
 Nooit rechtstreeks op `main` werken. Dat kan ook niet: de repo weigert het.
+
+## Eerst schetsen, dan bouwen
+
+Gaat het werk vooral over hoe een scherm eruitziet of werkt, en wil de gebruiker het zien en
+bijsturen voordat het echt gebouwd wordt? Dan kan het in twee rondes. In de schetsronde wijzig
+je alleen het scherm, op deze computer: elke stap is binnen een seconde te zien, zonder
+controles in GitHub, en van gedachten veranderen kost niets. In de bouwronde maak je af wat
+blijft: de opslag, de rechten en de tests, één keer.
+
+**Wanneer.** Als de gebruiker erom vraagt ("laat eerst zien", "eerst alleen het scherm",
+"alleen visueel"), of als jij het één keer voorstelt bij schermwerk waarvan de vorm nog niet
+vaststaat. Een fout repareren of een kleine wijziging gaat de gewone weg, vanaf stap 3.
+
+**De schetsronde**
+
+- Wijzig alleen de code van het scherm (`src/`), op de branch uit stap 2. Nog geen migratie,
+  geen route in `worker/` en geen pull request.
+- De gebruiker kijkt mee op deze computer: in de Claude-app in de preview naast het gesprek,
+  anders volgens `docs/routes/lokaal-kijken.md`. Dat adres begint met `localhost` en werkt
+  alleen hier. Tijdens een schets is dat goed; opleveren gaat later via de pull request.
+- Bestaande gegevens komen uit de lokale database (de kopie van afgelopen nacht). Gegevens
+  die nog niet bestaan (een nieuw veld, een nieuwe lijst) bewaar je zolang in de browser
+  (`localStorage`). Zet bij elk zo'n stuk een opmerking in de code die begint met `SCHETS:`
+  en zegt wat er in de bouwronde in de database komt. Sla die opmerking nooit over: daaraan
+  vind je het stuk straks terug.
+- Staat de vorm van de gegevens al vast, dan mag je de migratie en de route in `worker/`
+  ook meteen echt maken: de database draait op deze computer (`pnpm db:lokaal`). Dat stuk is
+  dan geen schets meer en krijgt geen `SCHETS:`.
+- Zeg de gebruiker één keer dat wat hij in de schets invult alleen in deze browser staat.
+- Leg elke afgeronde stap vast (`git commit`) en zet de branch af en toe op GitHub
+  (`git push`). Zonder pull request draait daar geen controle, en het werk is niet weg als
+  deze computer uitvalt.
+- Moet een collega meekijken, open dan een concept-PR (stap 6). De preview werkt ook met een
+  schets; wat iemand daar invult, staat alleen in zijn eigen browser.
+
+**De bouwronde.** Zegt de gebruiker dat het goed is ("bouw het", "zet maar live"), dan maak
+je alles echt:
+
+1. Zoek elk schetsstuk op met `git grep -n "SCHETS:"`, en loop daarnaast elk scherm na dat in
+   de schets is gemaakt of gewijzigd: bewaart het iets, dan moet dat na deze ronde echt worden
+   opgeslagen. Zeg de gebruiker in één lijst wat je gaat bouwen.
+2. Geef elk stuk echte opslag (`docs/routes/databasewijziging.md`, met een route in `worker/`) of haal het weg, en
+   haal de opmerking weg. Na deze ronde vindt `git grep "SCHETS:"` niets meer.
+3. Volg de route verder vanaf stap 3: de afspraken, de tests (stap 4, ook voor wat in de
+   schets is ontstaan) en `pnpm check`.
+4. Eén pull request voor de hele schetsronde, ook als hij groot is. Zet in de tekst apart wat
+   de gebruiker niet in het scherm heeft gezien: nieuwe tabellen en kolommen, nieuwe routes in de servercode, wie wat mag zien, en gegevens die
+   worden omgezet.
+
+Laat nooit een schets live gaan. Een knop die werkt maar niets bewaart, ziet er voor de
+gebruiker uit als af.
 
 ## Stap 3: Bouw de wijziging
 
@@ -170,9 +222,10 @@ wijzigingen aan `wrangler.jsonc`. Zeg dat erbij als de gebruiker ze in de previe
 **Push per afgerond stukje, niet per kleine wijziging.** Kleine stappen bekijk je
 lokaal (in de Claude-app in de preview, die direct ververst); elke push kost een run in GitHub.
 
-Zet nooit een dev-server op localhost op om iets te tonen. Die kan de klant niet
-openen en hij bewijst niet dat de gebouwde versie werkt. Lokaal kijken voor jezelf
-(`docs/routes/lokaal-kijken.md`) is iets anders dan werk laten zien.
+Lever nooit werk op met een adres op localhost. Een ander kan het niet openen en het
+bewijst niet dat de gebouwde versie werkt. Meekijken op deze computer terwijl je bouwt
+(`docs/routes/lokaal-kijken.md`) is iets anders: dat mag, en in een schetsronde is het de
+bedoeling.
 
 ## Stap 7: Op klaar zetten, wachten en repareren
 
@@ -213,8 +266,9 @@ lukt, of als een melding om een besluit vraagt (zoals `guard:migrations` of
 Een taak is klaar als, en alleen als:
 
 1. de pull request open staat en geen concept meer is,
-2. **alle** checks groen zijn, en
-3. de Cloudflare-preview-link in de beschrijving staat en werkt.
+2. **alle** checks groen zijn,
+3. de Cloudflare-preview-link in de beschrijving staat en werkt, en
+4. er geen `SCHETS:` meer in de code staat (`git grep "SCHETS:"` vindt niets).
 
 Niet eerder. Meld niet "het is af" bij een rode check, een concept-PR of een ontbrekende
 preview; meld dan wat er nog mist.

@@ -50,7 +50,9 @@ De Kwaliteitspoort houdt een pull request tegen die hieroverheen gaat.
 ## Wat geen controle afdwingt, maar wel geldt
 
 - Opleveren gaat via de Cloudflare-preview van de pull request, nooit via een
-  `localhost`-adres. `pnpm dev` weigert daarom; dat is geen storing.
+  `localhost`-adres. `pnpm dev` weigert daarom; dat is geen storing. Meekijken op de eigen
+  computer mag wel: wil de gebruiker eerst het scherm zien en bijsturen, volg dan "Eerst
+  schetsen, dan bouwen" in `docs/routes/verder-werken.md`.
 - Lokaal staan echte gegevens (de kopie van afgelopen nacht). Kopieer ze nooit naar een chat,
   issue, test of bestand in git; verzin testgegevens zelf. De lokale testgebruiker krijgt zijn
   rol via `scripts/lokaal-rol.sql`, nooit via een uitzondering in de servercode.
